@@ -114,6 +114,37 @@
             </section>
 
             <section class="panel appliance-panel" id="appliances">
+
+<section class="panel history-panel" id="history">
+    <div class="panel-heading">
+        <div>
+            <h2>Historical Energy Records</h2>
+            <p>Recent simulated electrical readings</p>
+        </div>
+        <button id="clear-history" class="secondary-button">
+            Clear History
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Power (kW)</th>
+                    <th>Voltage (V)</th>
+                    <th>Current (A)</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-table">
+                <tr>
+                    <td colspan="4">No records available yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
                 <div class="panel-heading">
                     <div>
                         <h2>Appliance Monitoring</h2>
