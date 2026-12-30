@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Energy Monitoring and Management Dashboard">
+    <title>VoltSense | Energy Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">⚡ VoltSense</h2>
+
+            <nav>
+                <a href="#overview" class="active">Dashboard</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#appliances">Appliances</a>
+                <a href="#settings">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>Smart Energy System</span>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">ENERGY MANAGEMENT</p>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your electricity consumption.</p>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Simulation Active
+                </div>
+            </header>
+
+            <section class="overview" id="overview">
+                <div class="metric-card">
+                    <p>Current Power</p>
+                    <h2 id="power">1.25 kW</h2>
+                    <span>Instantaneous usage</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Voltage</p>
+                    <h2 id="voltage">230 V</h2>
+                    <span>Supply voltage</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Current</p>
+                    <h2 id="current">5.43 A</h2>
+                    <span>Electrical current</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Energy Used</p>
+                    <h2 id="energy">12.8 kWh</h2>
+                    <span>Today's consumption</span>
+                </div>
+            </section>
+
+            <section class="content-grid" id="analytics">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Energy Consumption</h2>
+                            <p>Simulated usage over time</p>
+                        </div>
+                        <span class="tag">Today</span>
+                    </div>
+
+                    <canvas id="energyChart"></canvas>
+                </div>
+
+                <div class="panel alert-panel">
+                    <h2>System Status</h2>
+
+                    <div id="system-status" class="system-status">
+                        <span class="status-dot"></span>
+                        Normal operation
+                    </div>
+
+                    <p id="alert-message">
+                        Energy consumption is within the configured limit.
+                    </p>
+
+                    <div class="limit-control">
+                        <label for="power-limit">Power limit (kW)</label>
+                        <input
+                            type="number"
+                            id="power-limit"
+                            value="3"
+                            min="0.1"
+                            max="20"
+                            step="0.1"
+                        >
+                        <button id="save-limit">Update limit</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel appliance-panel" id="appliances">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Appliance Monitoring</h2>
+                        <p>Manage simulated appliance consumption</p>
+                    </div>
+                </div>
+
+                <div id="appliance-list"></div>
+            </section>
+
+            <section class="panel cost-panel">
+                <h2>Estimated Electricity Cost</h2>
+                <p>Today's estimated energy expense</p>
+
+                <h2 id="estimated-cost">₦0.00</h2>
+
+                <label for="tariff">Electricity tariff (₦/kWh)</label>
+                <input
+                    type="number"
+                    id="tariff"
+                    value="200"
+                    min="0"
+                    step="0.01"
+                >
+            </section>
+
+            <footer>
+                VoltSense · Smart Energy Monitoring System
+                <p>Educational simulation — not connected to real electrical equipment.</p>
+            </footer>
+
+        </main>
+    </div>
+</body>
+</html>
